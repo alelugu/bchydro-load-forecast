@@ -165,15 +165,32 @@ day: yesterday on weekdays, Thursday on weekends, with Monday's update covering 
 
 ## Dashboard
 
-`python app.py`. Five tabs: **Tomorrow** (hourly forecast and band, alert level, actions, what-if
-temperature slider), **Peak risk (7 days)**, **Explore history**, **Prediction correction** (accuracy by
-version, rolling error with retrain markers, error heatmap, alert precision/recall/F1, model log) and
-**About**. The Watch and High sliders at the top set the alert thresholds as percentiles of past winter
-daily peaks. Two buttons download what is on screen as Excel files: the hourly forecast with the 7-day
-outlook, and the correction results (accuracy, daily errors, live days, alert accuracy, model log).
+`python app.py`, then open http://127.0.0.1:7860. `python app.py --share` also prints a temporary public
+link (it works while your computer and the app are running).
+
+The tabs are organised by the question each one answers, for BC Hydro grid operations and load-forecasting
+analysts. Every tab opens with the question, then a one-sentence answer computed from the data, then (where
+there is one) what to do, then the charts, with a collapsed "How to read this" note at the bottom.
+
+| Tab | Question | Main controls |
+|---|---|---|
+| Overview | Today's answers to the three operator questions; data, method, glossary and limits | A button on each answer card opens the matching tab |
+| Operations → Tomorrow | Will tomorrow's demand need action? | What-if temperature slider; alert settings (High alert, Critical alert) |
+| Operations → This week | Is a cold snap coming in the next few days? | Temperature location; alert settings |
+| Model Performance | How accurate has the forecast been, and when does it miss? Includes the table of live forecasts so far | Period presets (date pickers for Custom); break down by temperature, hour or day type; look back at a past day |
+| EDA | What drives BC electricity demand? | Period (last 12 months or all years); day types; temperature location |
+| Model Selection & Calibration → Self-correction | Does correcting the model beat leaving it alone? The error-over-time chart shades the error self-correction removed and marks every retrain by its trigger | Phase, period (date pickers for Custom), versions, heatmap version |
+| Model Selection & Calibration → Model selection (2024) | Which model, and why? What does it rely on (permutation importance by feature group)? | none |
+| Model Selection & Calibration → Retrain log | When did the model retrain, and why? | none |
+
+Operators only need Overview, Operations and Model Performance; Model Selection & Calibration is for model
+review. Two buttons download Excel files: tomorrow's hourly forecast with the 7-day outlook (Operations), and
+the correction results with daily errors, live days and the retrain log (Model Selection & Calibration →
+Self-correction). The dashboard uses Arial and follows the browser's light or dark mode, charts included.
 
 The job runs more than once a day, so the dashboard and the correction logic keep one forecast per version
-and day: the latest one issued, and a live forecast over a replayed one.
+and day: the latest one issued, and a live forecast over a replayed one. The record line and the "within 3%
+of the record" alert rule use the highest hour in the load data (12,334 MW on 12 Jan 2024).
 
 ### Hosting on Hugging Face Spaces
 
